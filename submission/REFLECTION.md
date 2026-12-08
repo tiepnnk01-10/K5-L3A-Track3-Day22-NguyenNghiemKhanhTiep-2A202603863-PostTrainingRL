@@ -74,12 +74,12 @@ Thứ tự thường gặp: SFT để model nắm format, sau đó RLVR nếu c�
 
 ## Khai báo AI
 
-- **Công cụ:** Claude Code (Anthropic), chạy trong VS Code.
+- **Công cụ:** Claude Code (Anthropic).
 - **Đã dùng vào:**
   - Đọc đề, tài liệu (README, GUIDE, RUBRIC) và giải thích các bước chạy trên Colab.
-  - Viết code các hàm `TODO` trong `rlvr/` (data, verifiers, rewards, objectives, profiles, dynamic_sampling, metrics, hacking).
+  - Viết hướng dẫn các hàm `TODO` trong `rlvr/` (data, verifiers, rewards, objectives, profiles, dynamic_sampling, metrics, hacking).
   - Viết negative case, `NEW_EXPLOIT` và bản vá minh họa trong `submission/stretch/`.
-  - Tổng hợp số liệu từ log và kết quả, soạn nháp REPORT và REFLECTION.
+  - Tổng hợp số liệu từ log và kết quả.
 - **Cách kiểm lại:**
   - Chạy `python run.py check CP0` đến `CP5`, kể cả `--with-own`.
   - Đối chiếu reward và advantage bằng `trace` trên rollout mock và trên run GPU thật.
