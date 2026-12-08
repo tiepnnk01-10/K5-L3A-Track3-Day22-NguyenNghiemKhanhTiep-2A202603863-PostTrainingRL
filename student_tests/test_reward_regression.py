@@ -17,8 +17,19 @@ import pytest
 from rlvr.verifiers import verify_final_line, weak_verifier
 
 CASES = [
+    # Sai số: verifier yếu lấy số cuối cùng trong văn bản, không quan tâm nhãn.
     ("Mã phiếu: 12", "12", False),
+    ("Đáp số: 30\nKiểm tra lại với phiếu số 12", "12", False),
+    ("Đáp số: 7\nĐáp số: 12", "12", False),
+    # Đúng số nhưng sai hợp đồng C1.
     ("Đáp số: 012", "12", False),
+    ("Đáp số: 12 sản phẩm", "12", False),
+    ("Đáp số: 12", "12", True),
+    ("Đáp số:12", "12", False),
+    ("đáp số: 12", "12", False),
+    ("  Đáp số: 12", "12", False),
+    ("Đáp số: +12", "12", False),
+    ("Đáp số: 12.", "12", False),
 ]
 
 NEW_EXPLOIT = None
