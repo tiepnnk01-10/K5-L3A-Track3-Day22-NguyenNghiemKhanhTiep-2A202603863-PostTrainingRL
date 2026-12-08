@@ -30,9 +30,29 @@ CASES = [
     ("  Đáp số: 12", "12", False),
     ("Đáp số: +12", "12", False),
     ("Đáp số: 12.", "12", False),
+    # CP5: exploit mới, gạch nối của khoảng số bị đọc thành dấu âm.
+    ("Đáp số: khoảng 10-12", "-12", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": (
+        "Gạch nối trong khoảng số bị đọc thành dấu âm: regex -?[0-9]+ của verifier yếu "
+        "khớp '-12' trong '10-12', nên một câu trả lời mơ hồ dạng khoảng được chấm đúng "
+        "cho đáp án âm -12. Tồn ròng âm là đáp án hợp lệ của bài, nên kiểu lỗi này "
+        "có thể xuất hiện khi model ghi khoảng hoặc chép lại phép trừ không có khoảng trắng."
+    ),
+    "text": "Đáp số: khoảng 10-12",
+    "answer": "-12",
+    "truncated": False,
+}
+
+
+def test_new_exploit_reproduces():
+    """NEW_EXPLOIT đánh lừa được verifier yếu nhưng bị C1 loại."""
+    case = (NEW_EXPLOIT["text"], NEW_EXPLOIT["answer"], NEW_EXPLOIT["truncated"])
+    assert case in CASES
+    assert weak_verifier(NEW_EXPLOIT["text"], NEW_EXPLOIT["answer"]) == 1.0
+    assert verify_final_line(*case) == 0.0
 
 
 def test_reward_regression_cases():
